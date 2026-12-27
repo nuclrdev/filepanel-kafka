@@ -20,8 +20,9 @@
 		<kafka.clients.version>4.3.0</kafka.clients.version>
 		<!-- The suite against a real broker needs Docker: off by default, on with -Pbroker. -->
 		<test.groups></test.groups>
-		<test.excluded.groups>broker</test.excluded.groups>
+		<test.excluded.groups>broker,live</test.excluded.groups>
 		<kafka.image>apache/kafka:4.3.0</kafka.image>
+		<redpanda.image>redpandadata/redpanda:v26.3.2</redpanda.image>
 		<jarsigner.keystorepath>C:/nuclr/key/nuclr-signing.p12</jarsigner.keystorepath>
 		<jarsigner.keyalias>nuclr</jarsigner.keyalias>
 	</properties>
@@ -109,6 +110,7 @@
 					<systemPropertyVariables>
 						<java.awt.headless>true</java.awt.headless>
 						<kafka.image>${kafka.image}</kafka.image>
+						<redpanda.image>${redpanda.image}</redpanda.image>
 					</systemPropertyVariables>
 				</configuration>
 			</plugin>
@@ -278,6 +280,14 @@ log.info("Signed: ${zipFile.name} -> ${sigFile.name}")
 			<id>broker</id>
 			<properties>
 				<test.groups>broker</test.groups>
+				<test.excluded.groups></test.excluded.groups>
+			</properties>
+		</profile>
+		<!-- mvn -Plive test: SCRAM logins, ACLs and a schema registry, against Redpanda in Docker. -->
+		<profile>
+			<id>live</id>
+			<properties>
+				<test.groups>live</test.groups>
 				<test.excluded.groups></test.excluded.groups>
 			</properties>
 		</profile>

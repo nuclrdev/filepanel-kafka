@@ -30,6 +30,11 @@ jobs:
           VERSION=$(mvn help:evaluate -Dexpression=project.version -q -DforceStdout)
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
+      # A real Apache Kafka in Docker: connect, list, sample and open, a missing topic is
+      # not created, no consumer group appears and no offset moves. No release without it.
+      - name: Broker suite
+        run: mvn -B -Pbroker test
+
       - name: Build and sign
         env:
           JARSIGNER_STOREPASS: ${{ secrets.P12_PASSWORD }}

@@ -427,3 +427,26 @@ All of these are recommendations until the user confirms them.
 
 Library versions (kafka-clients, Avro) are picked as the latest stable ones when the
 pom is written.
+
+## As built (2026-12-27)
+
+Where the implementation differs from the plan above, and why.
+
+| Plan | Built | Why |
+| --- | --- | --- |
+| Ship Apache Avro for decoding | Own Avro schema parser and binary decoder (`registry/AvroSchema`, `AvroDecoder`); Apache Avro is a test-only dependency, used as the reference the decoder is checked against | Avro brings Jackson 2, which would sit beside the host's Jackson 3; it also keeps the bundle smaller |
+| Bundle of 15-18 MB | About 20 MB | kafka-clients alone is 10 MB, zstd-jni 7 MB |
+| Opening a message refetches it by partition and offset | A message row carries the content it was listed with, so the file is exactly that partition and offset without a second read. `MessageFetch` (exact fetch, where an empty poll is not absence) is implemented and tested, and is there for the day a row is opened without a listing | Identity is exact either way; this is one read less and survives compaction between listing and opening |
+| Cancel through `wakeup()` | Polls of at most 250 ms and a cancel flag, plus an interrupt for abandoned agent calls | The consumer stays on one thread from open to close; nothing calls into it from another |
+| `_schema.avsc` | `_schema.json` | The schema type (Avro, JSON Schema, Protobuf) is not known until the file is opened |
+| Not planned | `transfer/KafkaTransfer`: connections take part in Configs > Export / Import | Every other connection panel does |
+| "Allow invalid certificates" | Only "Allow invalid host names" | Kafka has no switch for it; a private CA file is the supported way |
+| Registry secret prompted for | Read from the credential store only (set in the editor) | A registry outage or missing secret must never block browsing |
+| `messages/` opens newest first | It is returned newest first, but Commander sorts a panel by Name by default and a plugin cannot change that; Ctrl+F7 (Unsorted) shows the plugin's order | Needs a Commander and SDK change, not a plugin one |
+
+Checked: 136 unit tests; 9 tests against Apache Kafka 4.3.0 in Docker (`mvn -Pbroker test`),
+run by the release workflow before signing; 6 tests against Redpanda v26.3.2 in Docker
+with SASL on (`mvn -Plive test`): SCRAM-SHA-256 and SCRAM-SHA-512 logins, a wrong
+password, a user limited by ACLs to one topic, Avro and JSON Schema decoding through its
+schema registry. Seen working in Commander against a local broker. Not checked against a
+live service: OAUTHBEARER, TLS and mutual TLS, and a schema registry that asks for a login.

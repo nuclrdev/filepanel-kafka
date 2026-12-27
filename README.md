@@ -142,8 +142,12 @@ the lower two, only that file says it was refused; everything else keeps working
 - ✅ A suite against a real Apache Kafka 4.3 in Docker, run before every release:
   connect, list, sample and open, aborted transactions, a missing topic is not
   created, no consumer group appears, no offset moves.
-- ⚠️ Not yet checked against a live service: SASL and OAuth logins, TLS and mutual
-  TLS, and a real schema registry.
+- ✅ A suite against Redpanda in Docker with logins on (`mvn -Plive test`):
+  SCRAM-SHA-256 and SCRAM-SHA-512, a wrong password reported as such, a user whose
+  ACLs allow one topic and nothing else, and Avro and JSON Schema messages decoded
+  through a real schema registry.
+- ⚠️ Not yet checked against a live service: OAuth logins, TLS and mutual TLS, and a
+  schema registry that asks for a login.
 
 ## 🛠️ Building
 
@@ -153,6 +157,7 @@ Needs Maven 3.9+ and JDK 25.
 mvn clean package        # the plugin ZIP in target/
 mvn test                 # unit tests
 mvn -Pbroker test        # the real-broker suite, needs Docker
+mvn -Plive test          # logins, ACLs and schema registry on Redpanda, needs Docker
 ```
 
 ## 📄 License
