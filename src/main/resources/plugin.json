@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "version": "${project.version}",
+  "platformSdkVersion": "${platform.sdk.min.version}",
+  "icon": "icon.svg",
+  "plugins": [
+    {
+      "class": "dev.nuclr.plugin.core.panel.kafka.KafkaFilePanelPlugin",
+      "type": "FilePanel",
+      "id": "dev.nuclr.plugin.core.panel.kafka",
+      "name": "Kafka Explorer",
+      "version": "${project.version}",
+      "description": "Browse Apache Kafka read-only: topics as folders and messages as rows, with partitions, configuration, consumer lag and schemas as files. Never joins a consumer group or commits an offset. TLS, mutual TLS, SASL and schema registry.",
+      "author": "Nuclr Development Team",
+      "license": "Apache-2.0",
+      "website": "https://nuclr.dev",
+      "pageUrl": "https://github.com/nuclrdev/plugin-filepanel-kafka",
+      "docUrl": "https://github.com/nuclrdev/plugin-filepanel-kafka",
+      "developer": "Official",
+      "singleton": false,
+      "connections": true
+    }
+  ]
+}

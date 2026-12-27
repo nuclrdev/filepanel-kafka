@@ -15,3 +15,7 @@ buildNumber.properties
 .project
 # JDT-specific (Eclipse Java Development Tools)
 .classpath
+
+# Local build helpers: they hold paths of one machine
+c.bat
+deploy.bat
