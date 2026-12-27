@@ -17,7 +17,7 @@
 		<platform.sdk.min.version>5.0.0</platform.sdk.min.version>
 		<maven.compiler.source>25</maven.compiler.source>
 		<maven.compiler.target>25</maven.compiler.target>
-		<kafka.clients.version>4.3.0</kafka.clients.version>
+		<kafka.clients.version>4.3.2</kafka.clients.version>
 		<!-- The suite against a real broker needs Docker: off by default, on with -Pbroker. -->
 		<test.groups></test.groups>
 		<test.excluded.groups>broker</test.excluded.groups>
